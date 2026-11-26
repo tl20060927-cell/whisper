@@ -33,9 +33,9 @@ function pool(){
 // 和对方消息沾边的词（出现过或有相同字）更容易被抽到，但不强求
 function dictPick(q,k){
   const P=pool(),cs=new Set(q),res=[];
-  const wt=w=>q.includes(w)?3:[...w].some(c=>cs.has(c))?2:1;
+  const wt=w=>1;
   for(let i=0;i<k&&P.length;i++){
-    if(IDI.length&&Math.random()<IDIOM_RATE){const r=IDI.filter(x=>[...x].some(c=>cs.has(c)));res.push(rnd(r.length?r:IDI));continue}
+    if(IDI.length&&Math.random()<IDIOM_RATE){res.push(rnd(IDI));continue}
     const ws=P.map(wt),sum=ws.reduce((a,b)=>a+b,0);let x=Math.random()*sum,j=0;
     while((x-=ws[j])>0)j++;res.push(P.splice(j,1)[0])}
   return res}
